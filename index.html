@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mood="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodLoop — Como está sua vibe hoje?</title>
+    <style>
+        /* --- ESTILOS GERAIS & VARIÁVEIS (Vaporwave/Retro Base) --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #120c1f, #05020a);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #ffffff;
+            --accent-color: #ff007f;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --animation-name: none;
+        }
+
+        /* --- TEMAS DE HUMOR --- */
+        [data-mood="happy"] {
+            --bg-gradient: linear-gradient(135deg, #ff007f, #ffaa00);
+            --card-bg: rgba(0, 0, 0, 0.3);
+            --accent-color: #ffff00;
+        }
+
+        [data-mood="sad"] {
+            --bg-gradient: linear-gradient(135deg, #00c6ff, #0072ff);
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --accent-color: #e0e0e0;
+        }
+
+        [data-mood="angry"] {
+            --bg-gradient: linear-gradient(135deg, #ff416c, #ff4b2b);
+            --card-bg: rgba(0, 0, 0, 0.4);
+            --accent-color: #000000;
+            --animation-name: shake;
+        }
+
+        [data-mood="tired"] {
+            --bg-gradient: linear-gradient(135deg, #2c3e50, #000000);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --accent-color: #7f8c8d;
+        }
+
+        /* --- ESTRUTURA --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.5s ease;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: var(--animation-name) 0.3s infinite;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px var(--accent-color);
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* --- SELETOR DE HUMOR --- */
+        .mood-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .mood-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .mood-btn span {
+            font-size: 0.7rem;
+            color: #fff;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .mood-btn:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.3);
+        }
+
+        /* --- FEED DE POSTS (EXEMPLO) --- */
+        .feed-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .post {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-bottom: 8px;
+        }
+
+        .post-content {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .post-music {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>MoodLoop</h1>
+            <p>Como está sua vibe agora?</p>
+        </header>
+
+        <section class="mood-selector">
+            <button class="mood-btn" onclick="changeMood('happy')">😊<span>Feliz</span></button>
+            <button class="mood-btn" onclick="changeMood('sad')">🖤<span>Triste</span></button>
+            <button class="mood-btn" onclick="changeMood('angry')">😡<span>Bravo</span></button>
+            <button class="mood-btn" onclick="changeMood('tired')">😴<span>Cansado</span></button>
+        </section>
+
+        <main class="feed">
+            <h2 class="feed-title">Vibe da Galera</h2>
+            
+            <div class="post">
+                <div class="post-header">
+                    <span>@neon_rider</span>
+                    <span>há 2 min</span>
+                </div>
+                <p class="post-content">Código funcionou de primeira, hoje ninguém estragar meu dia! 🕶️</p>
+                <div class="post-music">🎵 Stayin' Alive - Bee Gees</div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <span>Anônimo</span>
+                    <span>há 10 min</span>
+                </div>
+                <p class="post-content">Terceira xícara de café e ainda não passei das 9h da manhã... 💀</p>
+                <div class="post-music">🎵 Lo-Fi Beats to Sleep/Study</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Função para alterar o atributo no HTML e engatilhar a mudança de cor do CSS
+        function changeMood(mood) {
+            document.documentElement.setAttribute('data-mood', mood);
+        }
+    </script>
+</body>
+</html>
